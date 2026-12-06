@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Eye, EyeOff, MailCheck } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { arrivedFrom, supabase } from '@/lib/supabase';
 import { useStudy } from '@/store/study';
 import { BRAND } from '@/lib/brand';
 import { Mana, cornerPlace, heroPlace, type Place } from '@/components/Mana';
@@ -31,13 +31,14 @@ const ENTRAR_JAR: Place = (w, h) => (w >= 600 ? ENTRAR_HERO(w, h) : ENTRAR_CANTO
 export default function Entrar() {
   const enterLocal = useStudy((s) => s.enterLocal);
   const account = useStudy((s) => s.account);
-  const [mode, setMode] = useState<Mode>('entrar');
+  // chegou por um link de senha vencido ou já usado: abre direto no pedido de link novo, explicando
+  const [mode, setMode] = useState<Mode>(arrivedFrom.linkError ? 'esqueci' : 'entrar');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState('');
+  const [err, setErr] = useState(arrivedFrom.linkError ? 'Esse link venceu ou já foi usado. Peça um novo aqui: ele chega no seu e-mail e vale por 1 hora.' : '');
   const [sent, setSent] = useState<null | 'confirmar' | 'senha'>(null);
 
   const submit = async (e: FormEvent) => {

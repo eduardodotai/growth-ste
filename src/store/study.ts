@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { useMemo } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '@/lib/supabase';
+import { arrivedFrom, supabase } from '@/lib/supabase';
 import { currentDay } from '@/lib/today';
 import { computePlan } from '@/engine/plan';
 import { defaultState, mergeStates, sanitizeState, type StudyState } from '@/engine/state';
@@ -143,8 +143,11 @@ export const useStudy = create<Store>((set, get) => {
     boot: async () => {
       set({ today: currentDay() });
       if (!supabase) { get().enterLocal(); return; }
+      // veio do link de troca de senha: fica nessa tela até salvar (o aviso da biblioteca chega depois da sessão)
+      if (arrivedFrom.recovery) set({ phase: 'nova-senha' });
       supabase.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') { set({ phase: 'nova-senha' }); return; }
+        if (get().phase === 'nova-senha') return;
         if (event === 'SIGNED_IN' && session?.user) {
           const a = get().account;
           if (!a || a.kind !== 'cloud' || a.id !== session.user.id) void get().signedIn(session.user);
@@ -155,7 +158,11 @@ export const useStudy = create<Store>((set, get) => {
       });
       try {
         const { data } = await supabase.auth.getSession();
-        if (get().phase === 'nova-senha') return;
+        if (get().phase === 'nova-senha') {
+          // o link não abriu sessão (vencido ou já usado): volta para entrar, com o aviso
+          if (!data.session) { arrivedFrom.linkError = arrivedFrom.linkError || 'sem_sessao'; set({ phase: 'auth' }); }
+          return;
+        }
         if (data.session?.user) { await get().signedIn(data.session.user); return; }
       } catch { /* sem rede: cai no local se já usava */ }
       if (localStorage.getItem(MODE_KEY) === 'local') { get().enterLocal(); return; }
