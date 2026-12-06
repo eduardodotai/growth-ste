@@ -16,6 +16,7 @@ export function authError(e: { message?: string; status?: number; code?: string 
   if (m.includes('invalid login')) return 'E-mail ou senha não conferem. Confira e tente de novo.';
   if (m.includes('not confirmed')) return 'Falta confirmar o e-mail. Abra o link que chegou na sua caixa de entrada.';
   if (m.includes('already registered') || m.includes('already been registered')) return 'Já existe conta com esse e-mail. Entre com a senha.';
+  if (e.code === 'signup_disabled' || m.includes('signups not allowed')) return 'O Maná não está criando contas novas. Se você já tem conta, toque em "Já tenho conta" e entre com a senha.';
   if (m.includes('rate limit') || e.status === 429) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
   if (m.includes('password should be') || m.includes('weak')) return 'A senha precisa ter pelo menos 8 caracteres.';
   if (m.includes('invalid format') || m.includes('valid email')) return 'Esse e-mail não parece válido.';

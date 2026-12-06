@@ -2,11 +2,8 @@
 
 Ordem pela importância. Cada item diz o que é, por que importa e o que preciso de você.
 
-## 0. Abrir o site para a Ste (hoje ele pede login da Netlify)
-- **O que é:** a conta da Netlify (time "stefanny-borges") está com a proteção "login da equipe" ligada para **todos** os sites. O Maná já está publicado, mas quem abre o link vê "This site is private" e precisa entrar com uma conta da Netlify convidada.
-- **Por que importa:** a Ste (ou qualquer pessoa) não consegue usar o app pelo link enquanto isso estiver ligado.
-- **Por que não mexi:** é uma regra de segurança da conta inteira, não só deste site. Não desligo proteção sem o seu ok.
-- **O que preciso:** o seu ok para eu deixar só o Maná público, ou você mesmo faz: Netlify → projeto mana-estudos → Project configuration → Access & security → Visitor access → desligar "Netlify team login" (ou deixar público só este site).
+## 0. ~~Abrir o site para a Ste~~ (feito em 06/12)
+- O login da equipe da Netlify foi desligado **só no site mana-estudos** (era o único site da equipe; a regra da conta continua valendo para sites novos). Qualquer pessoa com o link vê a tela de entrar; os dados continuam fechados por conta.
 
 ## 1. Trocar os dois tokens que vieram no chat
 - **O que é:** o token do Supabase (`sbp_…`) e o da Netlify (`nfp_…`) foram colados na conversa.
@@ -16,19 +13,10 @@ Ordem pela importância. Cada item diz o que é, por que importa e o que preciso
   - Netlify: app.netlify.com/user/applications#personal-access-tokens
 - Eles não estão em nenhum arquivo do projeto; ficaram só numa pasta temporária desta sessão.
 
-## 2. E-mail de confirmação da conta da Ste
-- **O que é:** o Supabase no plano grátis usa o servidor de e-mail dele, que **só entrega para quem é da equipe da organização** e no máximo 2 e-mails por hora.
-- **Por que importa:** se a Ste criar a conta com o e-mail dela, o link de confirmação pode não chegar, e ela não consegue entrar.
-- **Caminhos (escolha um):**
-  1. **Mais simples:** no painel do Supabase, em Authentication → Sign In / Providers → Email, desligar "Confirm email". Ela cria a conta e já entra. (O app já trata os dois casos.)
-  2. Convidar o e-mail dela como membro da organização no Supabase (aí o e-mail chega).
-  3. Ligar um SMTP próprio (Resend, por exemplo). Aí também dá para usar os e-mails em português que deixei prontos em `supabase/emails/` (o plano grátis não deixa trocar o modelo sem SMTP próprio).
-- **Enquanto isso:** o botão "Usar sem conta neste aparelho" funciona sem nada disso. Quando a conta existir, o progresso feito sem conta vai junto.
-
-## 3. Fechar o cadastro depois que a Ste entrar
-- **O que é:** hoje qualquer pessoa com o link pode criar conta (cada uma só vê os próprios dados; o banco está fechado por usuário).
-- **Por que importa:** não é falha de segurança, mas não há motivo para deixar aberto.
-- **O que preciso:** depois que a Ste criar a conta, desligar "Allow new users to sign up" no Supabase (Authentication → Sign In / Providers). Posso fazer por você com um token novo.
+## 2. ~~Conta da Ste~~ (feito em 06/12)
+- Conta criada com o e-mail da Ste (já confirmada). A senha é ela quem cria: o e-mail "Reset Password" do Supabase foi enviado às 19h44 de 06/12 e o link vale 1 hora. Se expirar, ela toca em "Esqueci a senha" no app.
+- O e-mail chega porque o endereço dela é a dona da organização no Supabase (o servidor grátis só entrega para quem é da organização). Pode cair no lixo eletrônico do Hotmail.
+- Cadastro de contas novas fechado no Supabase ("Sou nova aqui" não cria mais conta).
 
 ## 4. Conferir no iPhone da Ste
 - Abrir o link no Safari → Compartilhar → "Adicionar à Tela de Início". Abre em tela cheia, com o ícone do Maná.
