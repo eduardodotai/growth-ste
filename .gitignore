@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-*
+.env
+.env.local
+.env.*.local
+test-results
+playwright-report
+.netlify
+.DS_Store
+*.tsbuildinfo
+
+# capturas geradas pelos testes a cada rodada
+.impeccable/review/
+# referência visual de terceiros (Dribbble): fica só na máquina
+research/referencia-dribbble.png

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maná · 4 símbolos para o palco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root { --nevoa:#EEEDF2; --nevoa-2:#E4E2EA; --papel:#fff; --palco:#17161B; --tinta:#17161B; --tinta-2:#5E596E; --tinta-3:#8C879A; --lirio:#C8BCF4; --rosa:#F5C8E3; --pervinca:#BFD0F6; --manteiga:#F3E5B3; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--nevoa); color: var(--tinta); font-family: "Host Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding: 28px 20px 60px; }
+  .topo { max-width: 1480px; margin: 0 auto 24px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+  h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 520; letter-spacing: -0.025em; line-height: 1.05; }
+  .topo p { color: var(--tinta-2); font-size: 15px; margin-top: 8px; max-width: 60ch; line-height: 1.45; }
+  .controle { display: grid; gap: 6px; }
+  .controle span { font-size: 13px; font-weight: 600; color: var(--tinta-2); padding-left: 4px; }
+  .seg { display: inline-flex; padding: 4px; gap: 2px; background: var(--nevoa-2); border-radius: 999px; }
+  .seg button { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--tinta-2); min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--palco); color: #fff; }
+  .grade { max-width: 1480px; margin: 0 auto; display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  figure { display: grid; gap: 12px; align-content: start; }
+  figcaption { display: grid; gap: 4px; padding: 0 4px; }
+  figcaption b { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+  figcaption small { font-size: 14px; color: var(--tinta-2); line-height: 1.45; }
+  .palco { position: relative; overflow: hidden; isolation: isolate; background: var(--palco); color: #F4F2F8; border-radius: 28px; min-height: 540px; display: flex; flex-direction: column; }
+  .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+  .palco .sombra { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(23 22 27 / 0) 46%, rgb(23 22 27 / 0.86) 72%); pointer-events: none; }
+  .conteudo { flex: 1; display: flex; flex-direction: column; padding: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #17161B; white-space: nowrap; }
+  .tag-aula { background: var(--lirio); }
+  .tag-escura { background: rgb(255 255 255 / 0.1); color: #E9E6F2; }
+  .texto { margin-top: auto; display: grid; gap: 12px; }
+  h2 { font-size: 30px; font-weight: 520; letter-spacing: -0.025em; line-height: 1.04; color: #fff; }
+  .nota { font-size: 14.5px; line-height: 1.55; color: #C9C4D6; }
+  .nota b { color: #fff; font-weight: 600; }
+  .acoes { display: flex; gap: 10px; margin-top: 6px; }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; transition: transform 120ms ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn-vidro { background: rgb(255 255 255 / 0.12); color: #fff; flex: 1; }
+  .btn-lirio { background: var(--lirio); color: #17161B; padding: 0 24px; }
+  .ordem { list-style: none; padding: 8px 0 0; margin: 0 24px 14px; display: flex; gap: 6px; border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .ordem li { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #E9E6F2; transition: background 300ms ease, color 300ms ease; }
+  .ordem li i { width: 8px; height: 8px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px #C8BCF4; }
+  .ordem li.ativo { background: #F4F2F8; color: #17161B; }
+  .ordem li.ativo i { box-shadow: inset 0 0 0 1.5px #17161B; }
+  .ordem li.feito { color: #8E89A0; }
+  .ordem li.feito i { box-shadow: none; width: auto; height: auto; }
+  .ordem li.feito i::before { content: "✓"; font-style: normal; color: #C8BCF4; font-weight: 800; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Qual símbolo vai no palco?</h1>
+      <p>Os quatro estão rodando de verdade, dentro do card da tela Hoje. Toque em “Feito” num deles para ver a reação, ou use os botões ao lado para ver o símbolo crescer conforme o dia fecha.</p>
+    </div>
+    <div class="controle">
+      <span>Quanto do dia já foi feito</span>
+      <div class="seg" role="group" aria-label="Quanto do dia já foi feito">
+        <button type="button" data-k="0" aria-pressed="true">Nada</button>
+        <button type="button" data-k="1" aria-pressed="false">Aula</button>
+        <button type="button" data-k="2" aria-pressed="false">+ Bíblia</button>
+        <button type="button" data-k="3" aria-pressed="false">Tudo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grade">
+    <figure><figcaption><b>1. Cruz de luz</b><small>A cruz se enche de luz de baixo para cima a cada peça feita; os raios abrem. No “Feito”, um clarão.</small></figcaption><section class="palco" data-s="cruz"></section></figure>
+    <figure><figcaption><b>2. Pomba do Espírito</b><small>A pomba desce num feixe de luz, batendo as asas devagar. Brilha mais conforme o dia fecha; no “Feito”, bate as asas forte.</small></figcaption><section class="palco" data-s="pomba"></section></figure>
+    <figure><figcaption><b>3. Maná do céu</b><small>O nome do app (Êxodo 16): flocos de luz caem do alto e enchem o vaso do maná. Cada peça feita enche a porção do dia.</small></figcaption><section class="palco" data-s="mana"></section></figure>
+    <figure><figcaption><b>4. Chama de Pentecostes</b><small>Uma língua de fogo (Atos 2) que tremula e cresce conforme o dia fecha. No “Feito”, ela sobe e solta faíscas.</small></figcaption><section class="palco" data-s="chama"></section></figure>
+  </main>
+
+<template id="card">
+  <canvas aria-hidden="true"></canvas><div class="sombra"></div>
+  <div class="conteudo">
+    <div class="tags"><span class="tag tag-aula">Aula</span><span class="tag tag-escura">47 min</span><span class="tag tag-escura">Aula 1 de 176</span></div>
+    <div class="texto">
+      <h2>Crenças Fundamentais</h2>
+      <p class="nota"><b>Bill Johnson</b> · Vídeo dentro da atividade, na aba Dever de Casa.</p>
+      <div class="acoes"><button type="button" class="btn btn-vidro">Abrir na BSSM ↗</button><button type="button" class="btn btn-lirio feito">✓ Feito</button></div>
+    </div>
+  </div>
+  <ol class="ordem"><li><i></i>Aula</li><li><i></i>Bíblia</li><li><i></i>Livro</li></ol>
+</template>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const ease = (since, dur) => (since >= 0 && since < dur ? Math.pow(1 - since / dur, 2) : 0);
+let K = 0;
+const stages = [];
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function halo(ctx, X, Y, R, a, rgb = '200,188,244') {
+  const g = ctx.createRadialGradient(X, Y, 0, X, Y, R);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.5, `rgba(${rgb},${a * 0.35})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.fillStyle = g; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
+}
+
+/* ---------- 1. Cruz de luz ---------- */
+const CRUZ = {
+  init: () => ({ motes: Array.from({ length: 46 }, () => ({ x: rand(0.18, 0.82), y: rand(0.05, 0.62), r: rand(0.6, 1.9), sp: rand(5, 14), ph: rand(0, 6) })) }),
+  draw(ctx, w, h, t, dt, lv, since, d) {
+    const X = w / 2, Y = h * 0.33, S = Math.min(w * 0.56, h * 0.36);
+    const pz = ease(since, 1.6);
+    const bw = S * 0.14, top = Y - S / 2, barY = top + S * 0.25, barW = S * 0.66, cy = barY + bw / 2;
+    const path = () => { ctx.beginPath(); rr(ctx, X - bw / 2, top, bw, S, bw * 0.2); rr(ctx, X - barW / 2, barY, barW, bw, bw * 0.2); };
+    halo(ctx, X, cy, S * (1.25 + 0.3 * lv), 0.16 + 0.22 * lv + 0.3 * pz);
+    // raios
+    ctx.save(); ctx.translate(X, cy); ctx.globalCompositeOperation = 'lighter';
+    const n = 30;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + t * 0.05;
+      const L = S * (i % 2 ? 0.62 : 1.0) * (0.75 + 0.55 * lv + 0.3 * pz) * (1 + 0.07 * Math.sin(t * 1.1 + i * 1.7));
+      const sp = i % 2 ? 0.012 : 0.02;
+      const g = ctx.createLinearGradient(0, 0, Math.cos(a) * L, Math.sin(a) * L);
+      g.addColorStop(0, `rgba(246,240,255,${0.1 + 0.16 * lv + 0.25 * pz})`); g.addColorStop(1, 'rgba(200,188,244,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a - sp) * L, Math.sin(a - sp) * L); ctx.lineTo(Math.cos(a + sp) * L, Math.sin(a + sp) * L); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    // poeira de luz subindo
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const m of d.motes) {
+      m.y -= (m.sp * dt) / h; if (m.y < 0.02) { m.y = 0.62; m.x = rand(0.18, 0.82); }
+      const a = (0.25 + 0.5 * lv) * (0.5 + 0.5 * Math.sin(t * 2 + m.ph)) * Math.min(1, m.y * 6);
+      ctx.fillStyle = `rgba(240,234,255,${a})`; ctx.beginPath(); ctx.arc(m.x * w, m.y * h, m.r, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    // corpo da cruz: luz suave
+    ctx.save(); ctx.shadowColor = `rgba(200,188,244,${0.8 + 0.2 * lv})`; ctx.shadowBlur = 22 + 34 * lv + 50 * pz;
+    path(); ctx.fillStyle = `rgba(232,226,255,${0.32 + 0.08 * lv})`; ctx.fill(); ctx.restore();
+    // luz que enche de baixo para cima
+    ctx.save(); path(); ctx.clip();
+    const yb = top + S, fillH = S * (0.2 + 0.8 * lv);
+    const g = ctx.createLinearGradient(0, yb - fillH, 0, yb);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(238,232,255,0.96)'); g.addColorStop(1, 'rgba(200,188,244,0.92)');
+    ctx.fillStyle = g; ctx.fillRect(X - S, yb - fillH, 2 * S, fillH);
+    const lineY = yb - fillH; ctx.fillStyle = `rgba(255,255,255,${0.9 * (1 - lv * 0.9)})`; ctx.fillRect(X - S, lineY - 1.5, 2 * S, 3);
+    // reflexo que passa
+    const sp = ((t * 0.2) % 1.7) - 0.35, sx = X - S * 0.5 + sp * S;
+    ctx.globalCompositeOperation = 'lighter';
+    const sg = ctx.createLinearGradient(sx - S * 0.18, 0, sx + S * 0.18, 0);
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg; ctx.fillRect(X - S, top, 2 * S, S);
+    ctx.restore();
+    // clarão do "Feito"
+    if (since >= 0 && since < 1.4) {
+      const k = since / 1.4;
+      ctx.strokeStyle = `rgba(236,228,255,${(1 - k) * 0.85})`; ctx.lineWidth = 2 + 7 * (1 - k);
+      ctx.beginPath(); ctx.arc(X, cy, S * 0.18 + k * S * 1.4, 0, 7); ctx.stroke();
+    }
+  },
+};
+
+/* ---------- 2. Pomba ---------- */
+const POMBA = {
+  init: () => ({ drops: [] }),
+  draw(ctx, w, h, t, dt, lv, since, d) {
+    const X = w / 2, S = Math.min(w * 0.72, h * 0.5), u = S / 120;
+    const pz = ease(since, 1.8);
+    const Y = h * 0.3 + Math.sin(t * 0.9) * 5;
+    // feixe do céu aberto
+    const beam = ctx.createLinearGradient(0, 0, 0, Y + S * 0.3);
+    beam.addColorStop(0, 'rgba(232,224,255,0)'); beam.addColorStop(1, `rgba(232,224,255,${0.1 + 0.16 * lv + 0.15 * pz})`);
+    ctx.fillStyle = beam; ctx.beginPath();
+    ctx.moveTo(X - S * 0.1, 0); ctx.lineTo(X + S * 0.1, 0); ctx.lineTo(X + S * 0.62, Y + S * 0.3); ctx.lineTo(X - S * 0.62, Y + S * 0.3); ctx.closePath(); ctx.fill();
+    halo(ctx, X, Y, S * (1.05 + 0.25 * lv), 0.16 + 0.22 * lv + 0.3 * pz);
+    // gotas de luz que caem da pomba
+    const rate = (4 + 14 * lv + 40 * pz) * dt;
+    for (let i = 0; i < Math.floor(rate + Math.random()); i++) d.drops.push({ x: X + rand(-S * 0.35, S * 0.35), y: Y + rand(0, S * 0.25), vy: rand(14, 34), life: 1, r: rand(0.7, 1.8) });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    d.drops = d.drops.filter((p) => (p.life -= dt * 0.45) > 0);
+    for (const p of d.drops) { p.y += p.vy * dt; ctx.fillStyle = `rgba(246,236,255,${p.life * 0.7})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    ctx.restore();
+    // a pomba (descendo, cabeça para baixo, asas abertas)
+    const f = Math.sin(t * (1.6 + 3.2 * pz)) * (0.5 + 0.5 * pz);
+    ctx.save(); ctx.translate(X, Y); ctx.scale(u, u);
+    ctx.shadowColor = `rgba(210,198,250,${0.85})`; ctx.shadowBlur = (16 + 26 * lv + 40 * pz) * u;
+    const fillWing = () => {
+      const g = ctx.createLinearGradient(0, 0, 62, -30);
+      g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, '#E6DEFD'); g.addColorStop(1, '#BBA9F3');
+      return g;
+    };
+    const wing = () => {
+      const A = [4, -6], T = [62 - 4 * f, -24 - 18 * f], B = [6, 10];
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]);
+      ctx.bezierCurveTo(18, -20 - 6 * f, 40, -30 - 16 * f, T[0], T[1]);
+      const dx = B[0] - T[0], dy = B[1] - T[1], L = Math.hypot(dx, dy), nx = dy / L, ny = -dx / L;
+      let px = T[0], py = T[1];
+      for (let k = 1; k <= 6; k++) {
+        const qx = T[0] + (dx * k) / 6, qy = T[1] + (dy * k) / 6, depth = 9 - k * 0.9;
+        ctx.quadraticCurveTo((px + qx) / 2 + nx * depth, (py + qy) / 2 + ny * depth, qx, qy);
+        px = qx; py = qy;
+      }
+      ctx.closePath(); ctx.fillStyle = fillWing(); ctx.fill();
+      // penas
+      ctx.save(); ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(120,100,200,0.28)'; ctx.lineWidth = 1.1;
+      for (const k of [2, 3, 4]) { const qx = T[0] + (dx * k) / 6, qy = T[1] + (dy * k) / 6; ctx.beginPath(); ctx.moveTo(10, -2); ctx.quadraticCurveTo((10 + qx) / 2, (-2 + qy) / 2 - 6, qx, qy); ctx.stroke(); }
+      ctx.restore();
+    };
+    wing(); ctx.save(); ctx.scale(-1, 1); wing(); ctx.restore();
+    // cauda
+    ctx.beginPath(); ctx.moveTo(-5, -12); ctx.lineTo(-13, -40);
+    ctx.quadraticCurveTo(-8.7, -47, -4.3, -41); ctx.quadraticCurveTo(0, -48, 4.3, -41); ctx.quadraticCurveTo(8.7, -47, 13, -40);
+    ctx.lineTo(5, -12); ctx.closePath(); ctx.fillStyle = '#EDE7FE'; ctx.fill();
+    // corpo e cabeça
+    ctx.beginPath(); ctx.ellipse(0, 2, 8.5, 17, 0, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 22, 8, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0; ctx.beginPath(); ctx.moveTo(-2.4, 28.6); ctx.lineTo(2.4, 28.6); ctx.lineTo(0, 35); ctx.closePath(); ctx.fillStyle = '#F3E5B3'; ctx.fill();
+    ctx.restore();
+  },
+};
+
+/* ---------- 3. Maná do céu ---------- */
+const MANA = {
+  init: () => ({
+    flakes: Array.from({ length: 90 }, () => ({ x: 0.5 + rand(-0.46, 0.46), y: rand(0.1, 0.6), r: rand(0.9, 2), sp: rand(12, 30), ph: rand(0, 6), rot: rand(0, 3) })),
+    grains: Array.from({ length: 140 }, () => ({ x: rand(-0.5, 0.5), y: rand(0, 1), r: rand(1, 2.2) })),
+  }),
+  draw(ctx, w, h, t, dt, lv, since, d) {
+    const X = w / 2, S = Math.min(w * 0.7, h * 0.46);
+    const pz = ease(since, 2);
+    // céu
+    const sky = ctx.createRadialGradient(X, -h * 0.05, 0, X, -h * 0.05, h * 0.6);
+    sky.addColorStop(0, `rgba(232,224,255,${0.2 + 0.15 * lv + 0.2 * pz})`); sky.addColorStop(1, 'rgba(232,224,255,0)');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    // vaso
+    const base = h * 0.3 + S * 0.42, Hj = S * 0.56, Wj = S * 0.46, y0 = base - Hj, rw = Wj * 0.44;
+    const jar = () => {
+      ctx.beginPath(); ctx.moveTo(X - rw / 2, y0); ctx.lineTo(X + rw / 2, y0);
+      ctx.quadraticCurveTo(X + rw * 0.64, y0 + Hj * 0.05, X + rw * 0.38, y0 + Hj * 0.16);
+      ctx.bezierCurveTo(X + rw * 0.36, y0 + Hj * 0.26, X + Wj / 2, y0 + Hj * 0.28, X + Wj / 2, y0 + Hj * 0.58);
+      ctx.bezierCurveTo(X + Wj / 2, y0 + Hj * 0.86, X + Wj * 0.34, base, X + Wj * 0.24, base);
+      ctx.lineTo(X - Wj * 0.24, base);
+      ctx.bezierCurveTo(X - Wj * 0.34, base, X - Wj / 2, y0 + Hj * 0.86, X - Wj / 2, y0 + Hj * 0.58);
+      ctx.bezierCurveTo(X - Wj / 2, y0 + Hj * 0.28, X - rw * 0.36, y0 + Hj * 0.26, X - rw * 0.38, y0 + Hj * 0.16);
+      ctx.quadraticCurveTo(X - rw * 0.64, y0 + Hj * 0.05, X - rw / 2, y0); ctx.closePath();
+    };
+    halo(ctx, X, y0 + Hj * 0.55, S * (0.75 + 0.25 * lv), 0.1 + 0.2 * lv + 0.25 * pz, '243,229,179');
+    // flocos caindo
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const speed = 1 + 2.5 * pz;
+    for (const f of d.flakes) {
+      f.y += (f.sp * speed * dt) / h;
+      const px = (f.x + Math.sin(t * 0.8 + f.ph) * 0.012) * w, py = f.y * h;
+      const inMouth = Math.abs(px - X) < rw * 0.45 && py > y0 - 2;
+      if (inMouth || py > base) { f.y = rand(0.06, 0.1); f.x = 0.5 + rand(-0.46, 0.46); continue; }
+      const a = Math.max(0, Math.min(1, (f.y - 0.1) * 12)) * (0.6 + 0.3 * lv) * (0.75 + 0.25 * Math.sin(t * 3 + f.ph));
+      const gr = ctx.createRadialGradient(px, py, 0, px, py, f.r * 3.4);
+      gr.addColorStop(0, `rgba(255,246,226,${a * 0.45})`); gr.addColorStop(1, 'rgba(255,246,226,0)');
+      ctx.fillStyle = gr; ctx.fillRect(px - f.r * 3.4, py - f.r * 3.4, f.r * 6.8, f.r * 6.8);
+      ctx.fillStyle = `rgba(255,253,246,${a})`; ctx.beginPath(); ctx.ellipse(px, py, f.r * 1.1, f.r * 0.6, f.rot + t * 0.4, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    // vidro do vaso
+    ctx.save(); jar(); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill(); ctx.restore();
+    // a porção dentro do vaso
+    ctx.save(); jar(); ctx.clip();
+    const fillTop = base - Hj * (0.1 + 0.78 * lv);
+    const g = ctx.createLinearGradient(0, fillTop, 0, base);
+    g.addColorStop(0, 'rgba(255,246,222,0.98)'); g.addColorStop(1, 'rgba(243,214,150,0.85)');
+    ctx.fillStyle = g; ctx.fillRect(X - Wj, fillTop, 2 * Wj, base - fillTop);
+    for (const q of d.grains) {
+      const gy = fillTop + q.y * (base - fillTop), gx = X + q.x * Wj;
+      ctx.fillStyle = 'rgba(214,180,110,0.35)'; ctx.beginPath(); ctx.arc(gx, gy, q.r, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = `rgba(255,255,255,${0.7 + 0.3 * pz})`; ctx.beginPath(); ctx.ellipse(X, fillTop, Wj * 0.5, 3, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    // contorno do vaso
+    ctx.save(); ctx.shadowColor = 'rgba(243,229,179,0.9)'; ctx.shadowBlur = 14 + 20 * lv + 30 * pz;
+    jar(); ctx.strokeStyle = `rgba(255,244,214,${0.75 + 0.25 * lv})`; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  },
+};
+
+/* ---------- 4. Chama de Pentecostes ---------- */
+const CHAMA = {
+  init: () => ({ sparks: [] }),
+  draw(ctx, w, h, t, dt, lv, since, d) {
+    const X = w / 2, S = Math.min(w * 0.7, h * 0.44);
+    const pz = ease(since, 1.6);
+    const by = h * 0.3 + S * 0.44;
+    const H = S * (0.6 + 0.2 * lv + 0.2 * pz), W = H * 0.3;
+    halo(ctx, X, by - H * 0.4, S * (0.85 + 0.3 * lv), 0.14 + 0.22 * lv + 0.3 * pz, '236,150,205');
+    const flame = (cx, wd, ht, b, ph, rgb, a) => {
+      const s1 = Math.sin(t * 2.3 + ph) * wd * 0.28 + Math.sin(t * 4.7 + ph * 2) * wd * 0.1;
+      const s2 = Math.sin(t * 2.9 + ph * 1.3) * wd * 0.26 + Math.sin(t * 5.1 + ph) * wd * 0.08;
+      const tip = Math.sin(t * 2.1 + ph * 0.7) * wd * 0.6 + Math.sin(t * 6.3 + ph) * wd * 0.14;
+      ctx.beginPath(); ctx.moveTo(cx, b);
+      ctx.bezierCurveTo(cx - wd * 1.1, b + wd * 0.1, cx - wd * 0.8 + s1, b - ht * 0.55, cx + tip, b - ht);
+      ctx.bezierCurveTo(cx + wd * 0.75 + s2, b - ht * 0.5, cx + wd * 1.1, b + wd * 0.1, cx, b);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, b, 0, b - ht);
+      g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.55, `rgba(${rgb},${a * 0.75})`); g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g; ctx.fill();
+    };
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.shadowColor = 'rgba(200,150,240,0.8)'; ctx.shadowBlur = 24 + 20 * lv + 30 * pz;
+    // línguas laterais
+    flame(X - W * 0.55, W * 0.42, H * 0.5, by - W * 0.05, 5.1, '150,118,240', 0.55);
+    flame(X + W * 0.6, W * 0.38, H * 0.44, by - W * 0.05, 7.7, '236,140,202', 0.5);
+    // a chama
+    flame(X, W, H, by, 0, '139,104,236', 0.62);
+    flame(X, W * 0.76, H * 0.86, by - W * 0.06, 1.1, '236,140,202', 0.55);
+    flame(X, W * 0.52, H * 0.66, by - W * 0.1, 2.3, '255,196,140', 0.5 + 0.1 * lv);
+    ctx.shadowBlur = 8;
+    flame(X, W * 0.26, H * 0.42, by - W * 0.14, 3.1, '255,246,228', 0.7 + 0.15 * lv);
+    ctx.restore();
+    // faíscas
+    const rate = (4 + 12 * lv + 60 * pz) * dt;
+    for (let i = 0; i < Math.floor(rate + Math.random()); i++) d.sparks.push({ x: X + rand(-W * 0.4, W * 0.4), y: by - H * rand(0.45, 0.85), vx: rand(-16, 16), vy: rand(-64, -28), life: 1, r: rand(0.8, 1.9) });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    d.sparks = d.sparks.filter((p) => (p.life -= dt * 0.75) > 0 && p.y > 56);
+    for (const p of d.sparks) { p.x += p.vx * dt + Math.sin(t * 3 + p.y * 0.05) * 0.3; p.y += p.vy * dt; ctx.fillStyle = `rgba(255,236,206,${p.life})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.life + 0.3, 0, 7); ctx.fill(); }
+    ctx.restore();
+  },
+};
+
+const KINDS = { cruz: CRUZ, pomba: POMBA, mana: MANA, chama: CHAMA };
+const tpl = document.getElementById('card');
+
+document.querySelectorAll('.palco').forEach((el) => {
+  el.append(tpl.content.cloneNode(true));
+  const canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const kind = KINDS[el.dataset.s];
+  const s = { el, canvas, ctx, w: 1, h: 1, dpr: 1, level: 0, target: 0, pulseAt: -99, kind, data: kind.init() };
+  const resize = () => { const r = canvas.getBoundingClientRect(); s.dpr = Math.min(2, devicePixelRatio || 1); s.w = r.width; s.h = r.height; canvas.width = Math.max(1, Math.round(s.w * s.dpr)); canvas.height = Math.max(1, Math.round(s.h * s.dpr)); };
+  new ResizeObserver(resize).observe(canvas); resize();
+  el.querySelector('.feito').addEventListener('click', () => { s.pulseAt = performance.now() / 1000; setK(K < 3 ? K + 1 : 0); });
+  stages.push(s);
+});
+
+function setK(k) {
+  K = k;
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+  for (const s of stages) {
+    s.target = k / 3;
+    s.el.querySelectorAll('.ordem li').forEach((li, i) => { li.className = i < k ? 'feito' : i === k ? 'ativo' : ''; });
+    s.el.querySelector('.feito').textContent = k >= 3 ? '↺ Recomeçar' : '✓ Feito';
+  }
+}
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setK(+b.dataset.k)));
+setK(0);
+
+let last = performance.now();
+const T0 = last;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = reduce ? 6 : (now - T0) / 1000;
+  for (const s of stages) {
+    s.level += (s.target - s.level) * (reduce ? 1 : 0.05);
+    const { ctx, w, h, dpr } = s;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    s.kind.draw(ctx, w, h, t, reduce ? 0 : dt, s.level, now / 1000 - s.pulseAt, s.data);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

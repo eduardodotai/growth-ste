@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T02:32:01+00:00",
+  "title": "Design System: Maná",
+  "extensions": {
+    "colorMeta": {
+      "nevoa": {
+        "role": "neutral",
+        "displayName": "Névoa",
+        "canonical": "oklch(94.8% 0.007 295.4)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#242326",
+          "#403F42",
+          "#5E5D60",
+          "#807F83",
+          "#A5A4A7",
+          "#CBCACD",
+          "#EFEEF1"
+        ],
+        "darkTheme": "#0F0E12",
+        "cssVar": "--nevoa"
+      },
+      "nevoa-2": {
+        "role": "neutral",
+        "displayName": "Névoa Funda",
+        "canonical": "oklch(91.7% 0.011 297.6)",
+        "tonalRamp": [
+          "#0C0A0F",
+          "#242328",
+          "#403F44",
+          "#5E5C62",
+          "#817F85",
+          "#A5A3A9",
+          "#CBC9CF",
+          "#EFEDF3"
+        ],
+        "darkTheme": "#19171E",
+        "cssVar": "--nevoa-2"
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#242424",
+          "#40403F",
+          "#5D5D5D",
+          "#808080",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEED"
+        ],
+        "darkTheme": "#1C1A21",
+        "cssVar": "--papel"
+      },
+      "palco": {
+        "role": "neutral",
+        "displayName": "Palco",
+        "canonical": "oklch(20.4% 0.010 294.7)",
+        "tonalRamp": [
+          "#0B0A0F",
+          "#242328",
+          "#403F44",
+          "#5E5D62",
+          "#807F85",
+          "#A5A3A9",
+          "#CBC9CF",
+          "#EFEDF3"
+        ],
+        "darkTheme": "#000000",
+        "cssVar": "--palco"
+      },
+      "palco-2": {
+        "role": "neutral",
+        "displayName": "Palco Fundo",
+        "canonical": "oklch(25.8% 0.017 295.4)",
+        "tonalRamp": [
+          "#0C0A11",
+          "#24222B",
+          "#403E47",
+          "#5E5C65",
+          "#817E88",
+          "#A5A3AD",
+          "#CBC9D3",
+          "#EFECF7"
+        ],
+        "darkTheme": "#141217",
+        "cssVar": "--palco-2"
+      },
+      "palco-tinta": {
+        "role": "neutral",
+        "displayName": "Tinta Clara de Palco",
+        "canonical": "oklch(96.4% 0.008 301.4)",
+        "tonalRamp": [
+          "#0C0A0E",
+          "#252327",
+          "#403F43",
+          "#5E5D61",
+          "#817F83",
+          "#A5A3A8",
+          "#CBC9CE",
+          "#EFEDF2"
+        ],
+        "note": "Valor fixo usado dentro do palco (não é variável CSS)."
+      },
+      "palco-tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Suave de Palco",
+        "canonical": "oklch(83.0% 0.025 298.5)",
+        "tonalRamp": [
+          "#0D0913",
+          "#25212E",
+          "#413D4A",
+          "#5F5B69",
+          "#827D8C",
+          "#A6A1B1",
+          "#CCC7D7",
+          "#F0EBFB"
+        ],
+        "note": "Valor fixo usado dentro do palco (não é variável CSS)."
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(20.4% 0.010 294.7)",
+        "tonalRamp": [
+          "#0B0A0F",
+          "#242328",
+          "#403F44",
+          "#5E5D62",
+          "#807F85",
+          "#A5A3A9",
+          "#CBC9CF",
+          "#EFEDF3"
+        ],
+        "darkTheme": "#F1EFF6",
+        "cssVar": "--tinta"
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Média",
+        "canonical": "oklch(47.7% 0.034 296.0)",
+        "tonalRamp": [
+          "#0D0816",
+          "#252131",
+          "#413C4E",
+          "#5F5A6D",
+          "#827C90",
+          "#A6A1B5",
+          "#CCC6DC",
+          "#F0EAFF"
+        ],
+        "darkTheme": "#ABA6BA",
+        "cssVar": "--tinta-2"
+      },
+      "tinta-3": {
+        "role": "neutral",
+        "displayName": "Tinta Leve",
+        "canonical": "oklch(63.4% 0.029 297.6)",
+        "tonalRamp": [
+          "#0D0815",
+          "#25212F",
+          "#413D4C",
+          "#5F5A6A",
+          "#827D8D",
+          "#A6A1B2",
+          "#CCC7D9",
+          "#F0EBFD"
+        ],
+        "darkTheme": "#7D788B",
+        "cssVar": "--tinta-3"
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "oklch(89.7% 0.015 298.5)",
+        "tonalRamp": [
+          "#0C0A10",
+          "#25222A",
+          "#413E46",
+          "#5E5C64",
+          "#817E87",
+          "#A6A3AC",
+          "#CBC9D2",
+          "#EFECF6"
+        ],
+        "darkTheme": "#2D2A35",
+        "cssVar": "--linha"
+      },
+      "lirio": {
+        "role": "primary",
+        "displayName": "Lírio",
+        "canonical": "oklch(82.4% 0.079 294.4)",
+        "tonalRamp": [
+          "#0F0126",
+          "#271A42",
+          "#433661",
+          "#605481",
+          "#8377A6",
+          "#A79BCC",
+          "#CDC1F4",
+          "#F1E5FF"
+        ],
+        "darkTheme": "#B4A6F0",
+        "cssVar": "--lirio"
+      },
+      "lirio-forte": {
+        "role": "primary",
+        "displayName": "Lírio Profundo",
+        "canonical": "oklch(48.2% 0.165 286.4)",
+        "tonalRamp": [
+          "#150047",
+          "#270068",
+          "#3F248A",
+          "#5A47AD",
+          "#7B6CD4",
+          "#9E92FD",
+          "#C3B8FF",
+          "#E8E3FF"
+        ],
+        "darkTheme": "#C9BEF8",
+        "cssVar": "--lirio-forte"
+      },
+      "lirio-claro": {
+        "role": "primary",
+        "displayName": "Lírio Véu",
+        "canonical": "oklch(94.8% 0.024 296.1)",
+        "tonalRamp": [
+          "#0C0913",
+          "#25222D",
+          "#413D4A",
+          "#5F5B68",
+          "#817E8C",
+          "#A6A2B0",
+          "#CCC8D7",
+          "#F0ECFB"
+        ],
+        "darkTheme": "#2A2540",
+        "cssVar": "--lirio-claro"
+      },
+      "rosa": {
+        "role": "secondary",
+        "displayName": "Rosa Palco",
+        "canonical": "oklch(88.0% 0.062 341.8)",
+        "tonalRamp": [
+          "#1B0111",
+          "#37162B",
+          "#563248",
+          "#765066",
+          "#9A7289",
+          "#C096AE",
+          "#E8BBD4",
+          "#FFDFF8"
+        ],
+        "darkTheme": "#E9AFD1",
+        "cssVar": "--rosa"
+      },
+      "rosa-claro": {
+        "role": "secondary",
+        "displayName": "Rosa Véu",
+        "canonical": "oklch(95.6% 0.023 341.3)",
+        "tonalRamp": [
+          "#12070D",
+          "#2C2027",
+          "#483B42",
+          "#675960",
+          "#8A7B83",
+          "#AF9FA8",
+          "#D5C5CD",
+          "#FAE9F1"
+        ],
+        "darkTheme": "#3A2333",
+        "cssVar": "--rosa-claro"
+      },
+      "pervinca": {
+        "role": "tertiary",
+        "displayName": "Pervinca",
+        "canonical": "oklch(85.7% 0.056 266.2)",
+        "tonalRamp": [
+          "#030820",
+          "#17233D",
+          "#323F5B",
+          "#4F5D7A",
+          "#71809F",
+          "#94A4C5",
+          "#BACAEC",
+          "#DDEEFF"
+        ],
+        "darkTheme": "#A7BDF0",
+        "cssVar": "--pervinca"
+      },
+      "manteiga": {
+        "role": "tertiary",
+        "displayName": "Manteiga",
+        "canonical": "oklch(92.1% 0.066 94.3)",
+        "tonalRamp": [
+          "#140900",
+          "#2F2300",
+          "#4B3F19",
+          "#6A5D36",
+          "#8D8057",
+          "#B2A47A",
+          "#D8CB9F",
+          "#FDEFC2"
+        ],
+        "darkTheme": "#E3D49A",
+        "cssVar": "--manteiga"
+      },
+      "alerta": {
+        "role": "error",
+        "displayName": "Alerta",
+        "canonical": "oklch(51.3% 0.135 42.9)",
+        "tonalRamp": [
+          "#300000",
+          "#520000",
+          "#751A00",
+          "#993D20",
+          "#C16143",
+          "#EA8666",
+          "#FFAC8B",
+          "#FFD4B5"
+        ],
+        "darkTheme": "#F2A27A",
+        "cssVar": "--alerta"
+      },
+      "alerta-claro": {
+        "role": "error",
+        "displayName": "Alerta Véu",
+        "canonical": "oklch(93.9% 0.028 51.8)",
+        "tonalRamp": [
+          "#140803",
+          "#2F2019",
+          "#4C3C33",
+          "#6B5951",
+          "#8F7C72",
+          "#B4A096",
+          "#DAC6BB",
+          "#FFEADF"
+        ],
+        "darkTheme": "#3B2219",
+        "cssVar": "--alerta-claro"
+      },
+      "ok": {
+        "role": "success",
+        "displayName": "Ok",
+        "canonical": "oklch(53.1% 0.095 161.9)",
+        "tonalRamp": [
+          "#001502",
+          "#003117",
+          "#004E32",
+          "#1B6E4F",
+          "#459271",
+          "#6AB794",
+          "#91DEB9",
+          "#B4FFDD"
+        ],
+        "darkTheme": "#7ACFA6",
+        "cssVar": "--ok"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Número de palco",
+        "purpose": "Número da peça sobre a luz; 84px no celular, 112px no computador. Só dentro do palco."
+      },
+      "headline": {
+        "displayName": "Título",
+        "purpose": "Abertura de tela (34px a 46px) e título da peça no palco (30px a 40px)."
+      },
+      "title": {
+        "displayName": "Subtítulo",
+        "purpose": "Cabeçalhos de seção e títulos de card (19px a 23px)."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Texto base e campos."
+      },
+      "body-sm": {
+        "displayName": "Corpo de card",
+        "purpose": "Texto corrido em cards e no palco, até 48ch."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Etiquetas, rótulos e pílulas (12.5px a 14px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra-card",
+        "value": "0 1px 2px rgb(23 22 27 / 0.04), 0 8px 24px -12px rgb(23 22 27 / 0.12)",
+        "purpose": "Cards brancos em repouso.",
+        "darkTheme": "inset 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6)"
+      },
+      {
+        "name": "sombra-flutua",
+        "value": "0 2px 6px rgb(23 22 27 / 0.10), 0 18px 40px -16px rgb(23 22 27 / 0.38)",
+        "purpose": "Barra de abas e folhas.",
+        "darkTheme": "0 2px 8px rgb(0 0 0 / 0.4), 0 20px 44px -16px rgb(0 0 0 / 0.8)"
+      },
+      {
+        "name": "fio-palco-escuro",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.07)",
+        "purpose": "Contorno do palco só no tema escuro."
+      },
+      {
+        "name": "vidro-abas",
+        "value": "backdrop-filter: blur(18px) saturate(160%); background: rgb(23 22 27 / 0.92)",
+        "purpose": "Só a barra de abas; cai para palco sólido com prefers-reduced-transparency."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Toque em botão e preenchimento de medidor (700ms)."
+      },
+      {
+        "name": "toque",
+        "value": "scale(0.97) em 60ms",
+        "purpose": "Botão pressionado."
+      },
+      {
+        "name": "troca-de-peca",
+        "value": "spring bounce 0, 0.55s; sai y -48px blur 8px, entra y 40px blur 6px",
+        "purpose": "Concluir uma peça avança o palco."
+      },
+      {
+        "name": "pilula-deslizante",
+        "value": "spring bounce 0, 0.35s a 0.45s (layoutId)",
+        "purpose": "Seleção de dia, mês, segmentado e peça no palco."
+      },
+      {
+        "name": "pilula-de-aba",
+        "value": "spring bounce 0.15, 0.4s (layoutId)",
+        "purpose": "Aba ativa na barra de abas e na navegação lateral."
+      },
+      {
+        "name": "placa-que-vira",
+        "value": "spring 0.32s por letra, rotateX 80°, 35ms entre letras",
+        "purpose": "Data do dia no Plano."
+      },
+      {
+        "name": "luz-de-palco",
+        "value": "canvas, nível 0 a 1 interpolado a 5% por quadro, pulso ao concluir",
+        "purpose": "Vaso do maná que enche com o progresso; flocos de luz caem nele."
+      },
+      {
+        "name": "movimento-reduzido",
+        "value": "só opacidade; transições em 80ms; luz parada",
+        "purpose": "prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "contêiner",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão escuro",
+      "kind": "button",
+      "refersTo": "button-escuro",
+      "description": "Ação principal fora do palco.",
+      "html": "<button class=\"ds-btn-escuro\">Estender até 21 jul</button>",
+      "css": ".ds-btn-escuro{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);font-weight:600;font-size:15px;letter-spacing:-0.005em;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease;background:var(--palco,#17161B);color:#fff;}.ds-btn-escuro:hover{background:#2A2830;}.ds-btn-escuro:focus-visible{outline:2.5px solid var(--lirio-forte,#5B48B5);outline-offset:3px;}.ds-btn-escuro:active{transform:scale(0.97);transition-duration:60ms;}"
+    },
+    {
+      "name": "Botão lírio",
+      "kind": "button",
+      "refersTo": "button-lirio",
+      "description": "Concluir uma peça no palco e começar o plano.",
+      "html": "<button class=\"ds-btn-lirio\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Feito</button>",
+      "css": ".ds-btn-lirio{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);font-weight:600;font-size:15px;letter-spacing:-0.005em;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease;background:var(--lirio,#C8BCF4);color:#17161B;padding:0 24px;}.ds-btn-lirio:hover{background:#BBADF0;}.ds-btn-lirio:focus-visible{outline:2.5px solid var(--lirio-forte,#5B48B5);outline-offset:3px;}.ds-btn-lirio:active{transform:scale(0.97);transition-duration:60ms;}"
+    },
+    {
+      "name": "Botão claro",
+      "kind": "button",
+      "refersTo": "button-claro",
+      "description": "Ação secundária sobre névoa ou papel.",
+      "html": "<button class=\"ds-btn-claro\">Abrir na BSSM <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-claro{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);font-weight:600;font-size:15px;letter-spacing:-0.005em;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease;background:var(--papel,#fff);color:var(--tinta,#17161B);box-shadow:inset 0 0 0 1px var(--linha,#DEDBE6);}.ds-btn-claro:hover{background:var(--lirio-claro,#EFEBFD);}.ds-btn-claro:focus-visible{outline:2.5px solid var(--lirio-forte,#5B48B5);outline-offset:3px;}.ds-btn-claro:active{transform:scale(0.97);transition-duration:60ms;}"
+    },
+    {
+      "name": "Etiquetas de seção",
+      "kind": "chip",
+      "refersTo": "tag-aula",
+      "description": "Cor fixa por tipo de conteúdo.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\" style=\"background:var(--lirio,#C8BCF4)\">Aula</span><span class=\"ds-tag\" style=\"background:var(--rosa,#F5C8E3)\">Papo de Mesa</span><span class=\"ds-tag\" style=\"background:linear-gradient(100deg,#D9CCFA 0%,#F6CDE6 48%,#C9D8FA 100%)\">Sessão Principal</span><span class=\"ds-tag\" style=\"background:var(--pervinca,#BFD0F6)\">Bíblia</span><span class=\"ds-tag\" style=\"background:var(--manteiga,#F3E5B3)\">Livro</span></div>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px;}.ds-tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);font-size:12.5px;font-weight:600;letter-spacing:0.005em;color:#17161B;white-space:nowrap;}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "entrada",
+      "description": "Campo de texto sem borda visível que acende em lírio no foco.",
+      "html": "<label class=\"ds-campo\"><span>E-mail</span><input class=\"ds-entrada\" placeholder=\"voce@email.com\"></label>",
+      "css": ".ds-campo{display:grid;gap:6px;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);}.ds-campo>span{font-size:13.5px;font-weight:600;color:var(--tinta-2,#5E596E);}.ds-entrada{width:100%;min-height:52px;padding:0 16px;border-radius:16px;background:var(--nevoa,#EEEDF2);border:1.5px solid transparent;color:var(--tinta,#17161B);font:inherit;font-size:16px;transition:border-color 160ms ease,background-color 160ms ease;}.ds-entrada::placeholder{color:var(--tinta-3,#8C879A);}.ds-entrada:hover{background:var(--nevoa-2,#E4E2EA);}.ds-entrada:focus{outline:none;border-color:var(--lirio-forte,#5B48B5);background:var(--papel,#fff);}"
+    },
+    {
+      "name": "Barra de abas",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Pílula de vidro escuro flutuante no celular; aba ativa em pílula lírio.",
+      "html": "<nav class=\"ds-abas\"><a class=\"ds-aba on\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/></svg>Hoje</a><a class=\"ds-aba\" href=\"#\" aria-label=\"Plano\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg></a><a class=\"ds-aba\" href=\"#\" aria-label=\"Leituras\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg></a></nav>",
+      "css": ".ds-abas{display:inline-flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgb(23 22 27 / 0.92);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 2px 6px rgb(23 22 27 / 0.10),0 18px 40px -16px rgb(23 22 27 / 0.38);font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);}.ds-aba{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;color:#B9B4C7;font-size:14px;font-weight:600;text-decoration:none;transition:background-color 200ms ease,color 200ms ease;}.ds-aba:hover{color:#fff;}.ds-aba.on{background:#C8BCF4;color:#17161B;}.ds-aba:focus-visible{outline:2.5px solid var(--lirio-forte,#5B48B5);outline-offset:3px;}"
+    },
+    {
+      "name": "Faixa da semana",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Sete pílulas verticais; o dia escolhido é a pílula preta, pontos marcam as aulas.",
+      "html": "<div class=\"ds-semana\"><button class=\"ds-dia\"><span class=\"ds-dow\">Seg</span><span class=\"ds-n\">14</span><span class=\"ds-pts\"><i class=\"f\"></i></span></button><button class=\"ds-dia\"><span class=\"ds-dow\">Ter</span><span class=\"ds-n\">15</span><span class=\"ds-pts\"><i class=\"f\"></i></span></button><button class=\"ds-dia on\"><span class=\"ds-dow\">Qua</span><span class=\"ds-n\">16</span><span class=\"ds-pts\"><i class=\"f\"></i></span></button><button class=\"ds-dia\"><span class=\"ds-dow\">Qui</span><span class=\"ds-n\">17</span><span class=\"ds-pts\"><i></i></span></button><button class=\"ds-dia\"><span class=\"ds-dow\">Sex</span><span class=\"ds-n\">18</span><span class=\"ds-pts\"><i></i></span></button><button class=\"ds-dia\"><span class=\"ds-dow\">Sáb</span><span class=\"ds-n\">19</span><span class=\"ds-pts\"><i class=\"r\"></i></span></button><button class=\"ds-dia\"><span class=\"ds-dow\">Dom</span><span class=\"ds-n\">20</span><span class=\"ds-pts\"></span></button></div>",
+      "css": ".ds-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);}.ds-dia{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:8px 0;border:0;border-radius:999px;background:var(--papel,#fff);color:var(--tinta,#17161B);cursor:pointer;transition:background-color 200ms ease;}.ds-dia:hover{background:var(--lirio-claro,#EFEBFD);}.ds-dia:focus-visible{outline:2.5px solid var(--lirio-forte,#5B48B5);outline-offset:3px;}.ds-dia.on{background:var(--palco,#17161B);color:#fff;}.ds-dow{font-size:12px;font-weight:600;color:var(--tinta-3,#8C879A);}.ds-dia.on .ds-dow{color:#B9B4C7;}.ds-n{font-size:18px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;}.ds-pts{display:flex;gap:3px;height:6px;}.ds-pts i{width:6px;height:6px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--lirio-forte,#5B48B5);}.ds-pts i.f{background:var(--lirio-forte,#5B48B5);box-shadow:none;}.ds-dia.on .ds-pts i.f{background:#C8BCF4;}.ds-pts i.r{box-shadow:inset 0 0 0 1.5px #E59AC6;}"
+    },
+    {
+      "name": "Palco",
+      "kind": "card",
+      "refersTo": "palco",
+      "description": "O card preto do dia: etiquetas, o vaso do maná, título da peça, ação lírio e a ordem do dia embaixo.",
+      "html": "<section class=\"ds-palco\"><div class=\"ds-luz\"></div><span class=\"ds-tag-aula\">Aula</span><p class=\"ds-big\"><span>23</span><small>/64</small></p><h2>O Poder da Mente Renovada</h2><p class=\"ds-txt\">Assista de 1:00 até 2:13.</p><button class=\"ds-feito\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Feito</button><ol class=\"ds-ordem\"><li class=\"on\">Aula</li><li>Bíblia</li><li>Livro</li></ol></section>",
+      "css": ".ds-palco{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-height:420px;padding:24px;border-radius:28px;background:var(--palco,#17161B);color:#F4F2F8;font-family:var(--font-sans,'Host Grotesk Variable',ui-sans-serif,system-ui,sans-serif);}.ds-luz{position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 32% at 74% 30%,rgb(201 190 245 / 0.55),transparent 70%),radial-gradient(30% 26% at 86% 44%,rgb(246 201 228 / 0.5),transparent 70%),radial-gradient(24% 20% at 66% 40%,rgb(150 178 246 / 0.4),transparent 70%);}.ds-tag-aula{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#C8BCF4;color:#17161B;font-size:12.5px;font-weight:600;}.ds-big{position:absolute;right:24px;top:68px;margin:0;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums;}.ds-big span{font-size:84px;font-weight:350;line-height:0.85;letter-spacing:-0.05em;color:#fff;}.ds-big small{font-size:15px;font-weight:600;color:rgb(255 255 255 / 0.78);}.ds-palco h2{margin:auto 0 0;padding-top:120px;max-width:17ch;font-size:30px;font-weight:520;line-height:1.04;letter-spacing:-0.025em;color:#fff;}.ds-txt{margin:0;font-size:14.5px;line-height:1.625;color:#C9C4D6;}.ds-feito{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#C8BCF4;color:#17161B;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1);}.ds-feito:hover{background:#BBADF0;}.ds-feito:active{transform:scale(0.97);}.ds-feito:focus-visible{outline:2.5px solid #C8BCF4;outline-offset:3px;}.ds-ordem{display:flex;gap:6px;margin:8px 0 0;padding:12px 0 0;list-style:none;border-top:1px solid rgb(255 255 255 / 0.1);}.ds-ordem li{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;font-size:13.5px;font-weight:600;color:#E9E6F2;}.ds-ordem li.on{background:#F4F2F8;color:#17161B;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A tela de palco do culto",
+    "overview": "O Maná trata o dia de estudo como o set list de um culto e cada tela como o monitor de palco que o músico olha: a peça de agora em letra grande num card preto, o vaso do maná enchendo conforme o dia fecha, o resto da ordem embaixo e menor. Em volta do palco, tudo é claro e calmo: fundo cinza-névoa, cards brancos de cantos muito redondos, pílulas para tudo que se toca. O contraste preto contra névoa é a hierarquia; a cor entra como luz (lírio e rosa) e como etiqueta de seção.\n\nA densidade é baixa e o uso é curto (um a três minutos por dia, no celular). Cada tela tem um foco escuro e poucos cards brancos; números aparecem grandes e tabulares, como interface e não como enfeite. O movimento é de mola sem quique: a peça concluída sai para cima com desfoque, a próxima sobe para o palco, a pílula de seleção desliza entre opções e a data do plano vira letra por letra como placa de estação.\n\nO sistema recusa o rastreador de hábitos: sem chamas, sem anéis de progresso, sem lista de checkbox cinza.",
+    "keyCharacteristics": [
+      "Um card preto \"palco\" como foco de cada tela, com o vaso do maná (Êxodo 16) em canvas: flocos de luz caem e enchem o vaso.",
+      "Fundo névoa, cards brancos com raio de 28px e sombra difusa quase invisível.",
+      "Pílula para todo controle: botões, etiquetas, faixa da semana, abas, segmentado.",
+      "Etiquetas de seção coloridas por tipo de conteúdo (Aula, Papo de Mesa, Sessão Principal, Bíblia, Livro).",
+      "Uma única família (Host Grotesk), números tabulares, títulos com tracking negativo.",
+      "Tema claro e escuro completos, trocados por `data-theme`."
+    ],
+    "rules": [
+      {
+        "name": "The Light Not Paint Rule",
+        "body": "Lírio, rosa, pervinca e manteiga aparecem em pílulas, pontos, medidores e na luz do palco. Nunca como fundo de seção ou de tela.",
+        "section": "colors"
+      },
+      {
+        "name": "The Section Color Rule",
+        "body": "Cada tipo de conteúdo tem uma cor fixa: Aula lírio, Papo de Mesa rosa, Sessão Principal o gradiente iridescente lírio-rosa-pervinca, Bíblia pervinca, Livro manteiga. Texto da etiqueta é sempre tinta escura, nos dois temas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Themes Rule",
+        "body": "Toda cor vem de variável; o tema escuro redefine as mesmas variáveis (névoa #0F0E12, papel #1C1A21, palco #000000, tinta #F1EFF6) e inverte a pílula de seleção para clara com texto escuro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Todo número que conta (dia, página, capítulo, posição na sequência, duração) usa algarismos tabulares. O número é interface.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Nenhuma segunda família, nenhuma fonte de sistema como display. Contraste vem de tamanho e peso.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stage First Rule",
+        "body": "O palco é o primeiro bloco depois do cabeçalho e da faixa da semana; nada interativo vem antes dele além da navegação de dias.",
+        "section": "layout"
+      },
+      {
+        "name": "The Light Is The Depth Rule",
+        "body": "Dentro do palco a profundidade é a luz do maná (céu lírio no alto, halo manteiga atrás do vaso) e um degradê leve que escurece atrás do texto. Nunca sombra dura, nunca borda.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Once Rule",
+        "body": "O vidro (desfoque de 18px com saturação) existe só na barra de abas flutuante, e cai para palco sólido com `prefers-reduced-transparency`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do dar a cada tela um único palco preto como foco e deixar o resto em névoa e papel.",
+      "Do usar pílula completa em todo controle tocável, com no mínimo 44px de alvo (48px nos botões).",
+      "Do marcar o tipo de conteúdo pela etiqueta de seção na cor fixa dele.",
+      "Do escrever números de contagem grandes e tabulares, com a unidade ao lado em tamanho de rótulo.",
+      "Do animar seleção com a pílula deslizante (`layoutId`) e troca de peça com mola sem quique; respeitar `prefers-reduced-motion` com troca só por opacidade.",
+      "Do tirar toda cor das variáveis para que o tema escuro funcione sem exceção."
+    ],
+    "donts": [
+      "Don't usar chamas, anéis de progresso ou lista de checkbox cinza para mostrar o dia.",
+      "Don't usar lírio, rosa, pervinca ou manteiga como fundo de seção ou de tela.",
+      "Don't pôr sombra dura ou borda no palco; a profundidade dele é a luz.",
+      "Don't trazer uma segunda família tipográfica ou fonte de sistema para títulos.",
+      "Don't usar vidro fora da barra de abas."
+    ]
+  }
+}
